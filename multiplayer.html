@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋 - 多人連線對戰</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>五子棋 - 多人連線</h1>
+            <div class="connection-info">
+                <div class="connection-status" id="connectionStatus">
+                    <span>連接狀態：</span>
+                    <span class="status-indicator connecting">自動連接中...</span>
+                </div>
+                <div class="room-info" id="roomInfo" style="display: none;">
+                    <span>房間：</span>
+                    <span id="roomId"></span>
+                    <span>玩家：</span>
+                    <span id="playerColor"></span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="game-setup" id="gameSetup">
+            <div class="setup-panel">
+                <h2>加入遊戲</h2>
+                <div class="server-config" id="serverConfig" style="display: none;">
+                    <h3>服務器設置</h3>
+                    <div class="input-group">
+                        <label for="serverInput">服務器地址：</label>
+                        <input type="text" id="serverInput" placeholder="輸入服務器IP地址" value="localhost">
+                    </div>
+                    <div class="input-group">
+                        <label for="portInput">端口：</label>
+                        <input type="number" id="portInput" placeholder="端口號" value="3000" min="1" max="65535">
+                    </div>
+                    <div class="button-group">
+                        <button id="connectBtn" class="primary-btn">連接到服務器</button>
+                        <button id="disconnectBtn" class="secondary-btn" style="display: none;">斷開連接</button>
+                    </div>
+                    <div class="server-info" id="serverInfo" style="display: none;">
+                        <p><strong>服務器信息：</strong></p>
+                        <p>IP地址：<span id="serverIP"></span></p>
+                        <p>端口：<span id="serverPort"></span></p>
+                        <p>狀態：<span id="serverStatus">已連接</span></p>
+                    </div>
+                </div>
+                
+                <div class="room-config" id="roomConfig" style="display: none;">
+                    <h3>房間設置</h3>
+                    <div class="input-group">
+                        <label for="roomInput">房間號碼：</label>
+                        <input type="text" id="roomInput" placeholder="輸入房間號碼" value="room1">
+                    </div>
+                    <div class="button-group">
+                        <button id="joinBtn" class="primary-btn">加入房間</button>
+                        <button id="createBtn" class="secondary-btn">創建新房間</button>
+                    </div>
+                    <div class="room-list">
+                        <h3>現有房間</h3>
+                        <div id="roomList" class="room-list-container">
+                            <p>載入中...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <main class="game-main" id="gameMain" style="display: none;">
+            <div class="game-info">
+                <div class="current-player">
+                    <span>當前玩家：</span>
+                    <div class="player-indicator black active" id="currentPlayer">黑子</div>
+                </div>
+                <div class="game-controls">
+                    <button id="restartBtn" class="restart-btn">重新開始</button>
+                    <button id="leaveBtn" class="leave-btn">離開房間</button>
+                </div>
+            </div>
+            
+            <div class="game-board" id="gameBoard">
+                <!-- 棋盤將由JavaScript動態生成 -->
+            </div>
+            
+            <div class="game-status" id="gameStatus">
+                <p>等待對手加入...</p>
+            </div>
+        </main>
+        
+        <footer>
+            <p>多人連線五子棋 - 與朋友一起享受對戰樂趣！</p>
+            <p><strong>規則說明：</strong>黑子（先手）不能同時形成兩個活三，這會讓對手無法防守。</p>
+        </footer>
+    </div>
+    
+    <script src="multiplayer.js"></script>
+</body>
+</html> 

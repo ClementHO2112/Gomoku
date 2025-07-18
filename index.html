@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋 - 雙人對戰</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>五子棋</h1>
+            <div class="game-info">
+                <div class="current-player">
+                    <span>當前玩家：</span>
+                    <div class="player-indicator black active" id="currentPlayer">黑子</div>
+                </div>
+                <button id="restartBtn" class="restart-btn">重新開始</button>
+            </div>
+        </header>
+        
+        <main>
+            <div class="game-board" id="gameBoard">
+                <!-- 棋盤將由JavaScript動態生成 -->
+            </div>
+            
+            <div class="game-status" id="gameStatus">
+                <p>遊戲開始！黑子先行</p>
+            </div>
+        </main>
+        
+        <footer>
+            <p>點擊棋盤位置放置棋子，先連成五子者獲勝！</p>
+            <p><strong>規則說明：</strong>黑子（先手）不能同時形成兩個活三，這會讓對手無法防守。</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html> 
