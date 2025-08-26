@@ -21,6 +21,7 @@ body {
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
     max-width: 800px;
     width: 100%;
+    min-width: 700px;
 }
 
 header {
@@ -103,33 +104,39 @@ main {
     flex-direction: column;
     align-items: center;
     gap: 20px;
+    min-width: 700px;
 }
 
 .game-board {
     background: transparent;
     border-radius: 10px;
-    padding: 20px;
+    padding: 2px;
+    min-width: 640px;
+    min-height: 640px;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
     position: relative;
     overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .board-grid {
     display: grid;
-    grid-template-columns: repeat(16, 1fr);
-    grid-template-rows: repeat(16, 1fr);
-    gap: 0;
-    width: 640px;
-    height: 640px;
-    position: relative;
+    grid-template-columns: repeat(18, 1fr);
+    grid-template-rows: repeat(18, 1fr);
+    width: 594px;
+    height: 594px;
     background: #d4a574;
-    border: 2px solid #8b4513;
+    box-shadow: inset 0 0 0 2px #8b4513, 0 10px 20px rgba(0,0,0,0.2);
+    border: none;
+    position: relative;
     overflow: visible;
 }
 
 .cell {
-    width: 40px;
-    height: 40px;
+    width: 33px;
+    height: 33px;
     background: transparent;
     position: relative;
     transition: background-color 0.2s ease;
@@ -172,8 +179,8 @@ main {
 /* 移除固定的游標樣式，讓 JavaScript 控制 */
 
 .stone {
-    width: 36px;
-    height: 36px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     position: absolute;
     top: 50%;
@@ -561,8 +568,8 @@ footer p:last-child {
     }
     
     .stone {
-        width: 22px;
-        height: 22px;
+        width: 16px;
+        height: 16px;
     }
 }
 
@@ -578,7 +585,7 @@ footer p:last-child {
     }
     
     .stone {
-        width: 16px;
-        height: 16px;
+        width: 12px;
+        height: 12px;
     }
 } 

@@ -1,6 +1,6 @@
 class GomokuGame {
     constructor() {
-        this.boardSize = 15;
+        this.boardSize = 18;
         this.board = [];
         this.currentPlayer = 'black'; // 'black' 或 'white'
         this.gameOver = false;
@@ -21,34 +21,25 @@ class GomokuGame {
     }
     
     createBoard() {
-        // 初始化棋盤陣列 (15x15)
-        this.board = Array(this.boardSize).fill().map(() => Array(this.boardSize).fill(null));
-        
-        // 創建棋盤HTML (16x16網格，每個交叉點代表一個位置)
+        // 初始化棋盤陣列 (18x18)
+        this.board = Array(18).fill().map(() => Array(18).fill(null));
+        // 創建棋盤HTML (18x18網格)
         this.gameBoard.innerHTML = '';
         const boardGrid = document.createElement('div');
         boardGrid.className = 'board-grid';
-        
-        // 創建16x16的網格，但只有15x15的交叉點可以下棋
-        for (let row = 0; row < 16; row++) {
-            for (let col = 0; col < 16; col++) {
+        // 創建18x18的網格，每個交叉點都能下棋
+        for (let row = 0; row < 18; row++) {
+            for (let col = 0; col < 18; col++) {
                 const cell = document.createElement('div');
                 cell.className = 'cell';
-                
-                // 只有邊緣的交叉點可以下棋 (0-14的範圍)
-                if (row < 15 && col < 15) {
-                    cell.dataset.row = row;
-                    cell.dataset.col = col;
-                    // 根據遊戲狀態設置游標
-                    this.updateCellCursor(cell);
-                } else {
-                    cell.style.cursor = 'default';
-                }
-                
+                if (col === 17) cell.classList.add('no-right');
+                if (row === 17) cell.classList.add('no-bottom');
+                cell.dataset.row = row;
+                cell.dataset.col = col;
+                this.updateCellCursor(cell);
                 boardGrid.appendChild(cell);
             }
         }
-        
         this.gameBoard.appendChild(boardGrid);
     }
     
